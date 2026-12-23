@@ -1,0 +1,14 @@
+---
+- name: Configure the GreenGrid Linux server
+  hosts: greengrid_servers
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../group_vars/all.yml
+  roles:
+    - common
+    - docker
+    - firewall
+
+- name: Run post-configuration verification
+  ansible.builtin.import_playbook: verification.yml

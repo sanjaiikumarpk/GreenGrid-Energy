@@ -1,0 +1,50 @@
+---
+- name: Display detected operating system
+  ansible.builtin.debug:
+    msg: "Detected {{ ansible_distribution }} {{ ansible_distribution_version }} ({{ ansible_os_family }})"
+
+- name: Update APT package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when:
+    - ansible_pkg_mgr == "apt"
+
+- name: Upgrade installed packages safely
+  ansible.builtin.apt:
+    upgrade: "safe"
+  when:
+    - ansible_pkg_mgr == "apt"
+
+- name: Install essential system packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+  when:
+    - ansible_pkg_mgr == "apt"
+
+- name: Configure system timezone
+  community.general.timezone:
+    name: "{{ timezone }}"
+  when:
+    - ansible_distribution == ubuntu_supported_distribution
+  notify: Restart cron service
+
+- name: Create GreenGrid application directory
+  ansible.builtin.file:
+    path: "{{ app_directory }}"
+    state: directory
+    owner: "{{ deployment_user }}"
+    group: "{{ deployment_user }}"
+    mode: "0750"
+  when:
+    - deployment_user | length > 0
+
+- name: Enable time synchronization service
+  ansible.builtin.service:
+    name: systemd-timesyncd
+    enabled: true
+    state: started
+  when:
+    - ansible_service_mgr == "systemd"
+  failed_when: false

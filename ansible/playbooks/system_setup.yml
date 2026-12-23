@@ -1,0 +1,9 @@
+---
+- name: Configure the GreenGrid Linux system
+  hosts: greengrid_servers
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../group_vars/all.yml
+  roles:
+    - common
