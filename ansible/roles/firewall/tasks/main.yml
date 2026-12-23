@@ -1,0 +1,34 @@
+---
+- name: Check whether UFW is available
+  ansible.builtin.command:
+    cmd: ufw status
+  register: ufw_status
+  changed_when: false
+  failed_when: false
+
+- name: Preserve SSH access in UFW
+  community.general.ufw:
+    rule: allow
+    port: "{{ ssh_tcp_port | string }}"
+    proto: tcp
+    comment: "GreenGrid restricted SSH"
+  when:
+    - ufw_status.rc == 0
+
+- name: Enable UFW only when it is safely reachable by SSH
+  community.general.ufw:
+    state: enabled
+    policy: deny
+  when:
+    - ufw_status.rc == 0
+
+- name: Report firewall status
+  ansible.builtin.command:
+    cmd: ufw status verbose
+  register: ufw_verbose
+  changed_when: false
+  failed_when: false
+
+- name: Display firewall status
+  ansible.builtin.debug:
+    var: ufw_verbose.stdout_lines

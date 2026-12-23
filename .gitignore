@@ -22,3 +22,9 @@ greengrid_azure
 azure_credentials.json
 .env
 .env.*
+
+# Ansible sensitive and generated files
+ansible/inventory/hosts.ini
+ansible/*.retry
+ansible/.vault_pass
+*.vault-pass

@@ -4,8 +4,9 @@ GreenGrid Energy is a solo-developer capstone project for monitoring a portfolio
 
 ## Implementation Status
 
-- Phase 1: Architecture and infrastructure planning
-- Phase 2 onward: Planned after Phase 1 approval
+- Phase 1: Architecture and infrastructure planning completed
+- Phase 2: Terraform implementation and planning completed; deployment pending
+- Phase 3: Ansible development and local validation completed; Azure VM integration pending
 
 ## Documentation
 
@@ -14,6 +15,7 @@ GreenGrid Energy is a solo-developer capstone project for monitoring a portfolio
 - [Network design](docs/network.md)
 - [Security design](docs/security.md)
 - [Cost estimate](docs/cost-estimate.md)
+- [Ansible implementation](ansible/README.md)
 
 ## Repository Rules
 
