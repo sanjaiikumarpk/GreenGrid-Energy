@@ -1,0 +1,24 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+terraform.tfvars
+terraform/*.tfvars
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# SSH and private credentials
+*.pem
+*.key
+id_ed25519
+id_rsa
+greengrid_azure
+azure_credentials.json
+.env
+.env.*
