@@ -1,0 +1,57 @@
+groups:
+  - name: greengrid-application
+    rules:
+      - alert: GreenGridApplicationUnavailable
+        expr: greengrid_application_available == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "GreenGrid application reports unavailable"
+          description: "The Flask health state or controlled failure mode is unhealthy for more than 1 minute."
+          runbook: "docs/monitoring/alert-runbook.md#green-grid-application-unavailable"
+
+      - alert: GreenGridPrometheusTargetUnavailable
+        expr: up{job="greengrid_app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus cannot scrape the GreenGrid application"
+          description: "The greengrid_app scrape target has been down for more than 1 minute."
+          runbook: "docs/monitoring/alert-runbook.md#greengrid-prometheus-target-unavailable"
+
+      - alert: GreenGridHighHTTPErrorRate
+        expr: |
+          100 * sum(rate(greengrid_http_requests_total{status=~"5.."}[5m]))
+          / clamp_min(sum(rate(greengrid_http_requests_total[5m])), 1) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GreenGrid HTTP 5xx error rate is above 5 percent"
+          description: "The 5-minute 5xx response share exceeded 5 percent for at least 5 minutes."
+          runbook: "docs/monitoring/alert-runbook.md#greengrid-high-http-error-rate"
+
+      - alert: GreenGridHighRequestLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(greengrid_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GreenGrid p95 request latency is above 1 second"
+          description: "The 5-minute p95 request latency exceeded 1 second for at least 5 minutes."
+          runbook: "docs/monitoring/alert-runbook.md#greengrid-high-request-latency"
+
+      - alert: GreenGridContainerUnavailable
+        expr: absent(up{job="greengrid_container"}) or up{job="greengrid_container"} == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GreenGrid container metrics exporter is unavailable"
+          description: "The container metrics target is missing or unavailable for more than 5 minutes."
+          runbook: "docs/monitoring/alert-runbook.md#greengrid-container-unavailable"

@@ -1,0 +1,22 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {"type":"stat","title":"Application Availability","gridPos":{"h":6,"w":6,"x":0,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"greengrid_application_available","refId":"A"}],"fieldConfig":{"defaults":{"min":0,"max":1,"thresholds":{"mode":"absolute","steps":[{"color":"red","value":null},{"color":"green","value":1}]}},"overrides":[]}},
+    {"type":"stat","title":"Total Requests","gridPos":{"h":6,"w":6,"x":6,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"sum(greengrid_http_requests_total)","refId":"A"}],"fieldConfig":{"defaults":{},"overrides":[]}},
+    {"type":"timeseries","title":"Request Rate","gridPos":{"h":8,"w":12,"x":12,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"sum(rate(greengrid_http_requests_total[5m]))","legendFormat":"requests/sec","refId":"A"}],"fieldConfig":{"defaults":{"unit":"reqps"},"overrides":[]}},
+    {"type":"timeseries","title":"HTTP 5xx Error Rate","gridPos":{"h":8,"w":12,"x":0,"y":6},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"100 * sum(rate(greengrid_http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(greengrid_http_requests_total[5m])),1)","legendFormat":"5xx percent","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent"},"overrides":[]}},
+    {"type":"timeseries","title":"Request Latency","gridPos":{"h":8,"w":12,"x":12,"y":8},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"histogram_quantile(0.95,sum(rate(greengrid_http_request_duration_seconds_bucket[5m])) by (le))","legendFormat":"p95","refId":"A"},{"expr":"histogram_quantile(0.50,sum(rate(greengrid_http_request_duration_seconds_bucket[5m])) by (le))","legendFormat":"p50","refId":"B"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]}}
+  ],
+  "refresh":"10s",
+  "schemaVersion":39,
+  "tags":["greengrid","application"],
+  "templating":{"list":[]},
+  "title":"GreenGrid Application Overview",
+  "uid":"greengrid-app-overview",
+  "version":1
+}

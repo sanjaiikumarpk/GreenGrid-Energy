@@ -1,0 +1,47 @@
+---
+- name: Verify the GreenGrid Linux server
+  hosts: greengrid_servers
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../group_vars/all.yml
+  tasks:
+    - name: Display operating system information
+      ansible.builtin.debug:
+        msg:
+          distribution: "{{ ansible_distribution }}"
+          version: "{{ ansible_distribution_version }}"
+          kernel: "{{ ansible_kernel }}"
+
+    - name: Verify Python interpreter
+      ansible.builtin.command:
+        cmd: /usr/bin/python3 --version
+      changed_when: false
+
+    - name: Check Docker Engine command availability
+      ansible.builtin.command:
+        cmd: docker --version
+      changed_when: false
+      failed_when: false
+      register: docker_version
+
+    - name: Check Docker Compose availability
+      ansible.builtin.command:
+        cmd: docker compose version
+      changed_when: false
+      failed_when: false
+      register: docker_compose_version
+
+    - name: Check Docker service status
+      ansible.builtin.command:
+        cmd: systemctl is-active docker
+      changed_when: false
+      failed_when: false
+      register: docker_service_status
+
+    - name: Display Docker verification results
+      ansible.builtin.debug:
+        msg:
+          docker: "{{ docker_version.stdout | default('not available') }}"
+          compose: "{{ docker_compose_version.stdout | default('not available') }}"
+          service: "{{ docker_service_status.stdout | default('not available') }}"

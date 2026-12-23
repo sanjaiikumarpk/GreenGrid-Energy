@@ -1,0 +1,89 @@
+---
+- name: Confirm this role runs on a supported Ubuntu VM
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == "Ubuntu"
+      - ansible_distribution_major_version | int >= 22
+    fail_msg: "The Docker role requires Ubuntu 22.04 or later. Azure VM integration is still pending."
+  when: not ansible_check_mode
+
+- name: Remove conflicting legacy Docker packages
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-doc
+      - docker-compose
+      - podman-docker
+      - containerd
+      - runc
+    state: absent
+    purge: true
+  when:
+    - ansible_distribution == "Ubuntu"
+
+- name: Create Docker keyring directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when:
+    - ansible_distribution == "Ubuntu"
+
+- name: Download Docker official GPG key
+  ansible.builtin.get_url:
+    url: "https://download.docker.com/linux/ubuntu/gpg"
+    dest: /etc/apt/keyrings/docker.asc
+    owner: root
+    group: root
+    mode: "0644"
+  when:
+    - ansible_distribution == "Ubuntu"
+
+- name: Add Docker APT repository
+  ansible.builtin.apt_repository:
+    repo: "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+    filename: docker
+    state: present
+  when:
+    - ansible_distribution == "Ubuntu"
+    - ansible_architecture == "x86_64"
+
+- name: Update APT cache after Docker repository setup
+  ansible.builtin.apt:
+    update_cache: true
+  when:
+    - ansible_distribution == "Ubuntu"
+
+- name: Install Docker Engine and Compose plugin
+  ansible.builtin.apt:
+    name: "{{ docker_packages }}"
+    state: present
+  when:
+    - ansible_distribution == "Ubuntu"
+
+- name: Enable and start Docker
+  ansible.builtin.service:
+    name: "{{ docker_service }}"
+    enabled: true
+    state: started
+  when:
+    - ansible_distribution == "Ubuntu"
+
+- name: Add deployment user to Docker group
+  ansible.builtin.user:
+    name: "{{ deployment_user }}"
+    groups: docker
+    append: true
+  when:
+    - ansible_distribution == "Ubuntu"
+    - deployment_user | length > 0
+
+- name: Docker and Compose verification
+  ansible.builtin.shell:
+    cmd: "set -o pipefail; docker --version && docker compose version"
+    executable: /bin/bash
+  changed_when: false
+  when:
+    - ansible_distribution == "Ubuntu"

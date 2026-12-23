@@ -1,0 +1,32 @@
+---
+timezone: "Asia/Kolkata"
+app_directory: "/opt/greengrid"
+deployment_user: "azureadmin"
+
+common_packages:
+  - apt-transport-https
+  - ca-certificates
+  - curl
+  - gnupg
+  - git
+  - jq
+  - software-properties-common
+  - unzip
+  - python3-apt
+  - python3-pip
+  - ufw
+
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin
+
+docker_service: "docker"
+
+ssh_tcp_port: 22
+firewall_allowed_tcp_ports:
+  - 22
+
+ubuntu_supported_distribution: "Ubuntu"

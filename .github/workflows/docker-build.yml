@@ -1,0 +1,43 @@
+name: Docker Build
+
+on:
+  push:
+    branches:
+      - develop
+      - feature/phase5-cicd
+  pull_request:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build application image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          load: true
+          tags: greengrid-energy:test
+
+      - name: Verify image configuration
+        run: |
+          docker run --rm greengrid-energy:test python -c "import app; print(app.__name__)"

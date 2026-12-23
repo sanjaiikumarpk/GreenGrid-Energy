@@ -1,0 +1,13 @@
+subscription_id     = "00000000-0000-0000-0000-000000000000"
+tenant_id           = "00000000-0000-0000-0000-000000000000"
+resource_group_name = "RG-Birlasoft09"
+
+location            = "Central India"
+environment         = "dev"
+team                = "sanjai"
+
+admin_username      = "azureadmin"
+vm_size             = "Standard_B2s"
+
+ssh_public_key_file = "../greengrid_azure.pub"
+ssh_allowed_cidr    = "103.178.166.152/32"
