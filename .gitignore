@@ -28,3 +28,15 @@ ansible/inventory/hosts.ini
 ansible/*.retry
 ansible/.vault_pass
 *.vault-pass
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Application logs
+logs/*.log
+*.log

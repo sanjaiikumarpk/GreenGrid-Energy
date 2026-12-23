@@ -1,0 +1,29 @@
+[
+  {
+    "id": "coimbatore-solar-park",
+    "name": "Coimbatore Solar Park",
+    "location": "Coimbatore, Tamil Nadu",
+    "capacity_kw": 500,
+    "current_output_kw": 480,
+    "status": "Operational",
+    "last_updated": "2026-12-23T10:30:00Z"
+  },
+  {
+    "id": "madurai-solar-park",
+    "name": "Madurai Solar Park",
+    "location": "Madurai, Tamil Nadu",
+    "capacity_kw": 350,
+    "current_output_kw": 210,
+    "status": "Warning",
+    "last_updated": "2026-12-23T10:28:00Z"
+  },
+  {
+    "id": "tirunelveli-solar-park",
+    "name": "Tirunelveli Solar Park",
+    "location": "Tirunelveli, Tamil Nadu",
+    "capacity_kw": 400,
+    "current_output_kw": 0,
+    "status": "Offline",
+    "last_updated": "2026-12-23T10:25:00Z"
+  }
+]
