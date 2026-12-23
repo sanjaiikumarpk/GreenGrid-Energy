@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GreenGrid Energy solar operations dashboard">
+  <title>GreenGrid Energy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="GreenGrid Energy dashboard">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>GreenGrid</span>
+    </a>
+    <nav class="navigation" aria-label="Primary navigation">
+      <a class="nav-item active" href="/">
+        <span class="nav-icon" aria-hidden="true">▦</span>
+        Operations
+      </a>
+      <a class="nav-item" href="/api/facilities">
+        <span class="nav-icon" aria-hidden="true">◫</span>
+        Facility API
+      </a>
+      <a class="nav-item" href="/health">
+        <span class="nav-icon" aria-hidden="true">✓</span>
+        Health
+      </a>
+    </nav>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Solar fleet</p>
+        <h1>Operations overview</h1>
+      </div>
+      <div class="system-state">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="system-state-text">Checking system</span>
+      </div>
+    </header>
+
+    <div id="loading-state" class="loading-state" role="status">Loading live facility data...</div>
+    <div id="error-state" class="error-state" role="alert" hidden></div>
+
+    <section class="summary-grid" aria-label="Fleet summary">
+      <article class="summary-card">
+        <span class="summary-label">Facilities</span>
+        <strong id="total-facilities">--</strong>
+        <span id="facility-status-summary" class="summary-detail">Fleet status</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Installed capacity</span>
+        <strong><span id="total-capacity">--</span> kW</strong>
+        <span class="summary-detail">Rated across fleet</span>
+      </article>
+      <article class="summary-card accent">
+        <span class="summary-label">Current generation</span>
+        <strong><span id="total-generation">--</span> kW</strong>
+        <span id="fleet-utilization" class="summary-detail">Fleet utilization</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Offline</span>
+        <strong id="offline-count">--</strong>
+        <span class="summary-detail">Requires attention</span>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel chart-panel">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Live output</p>
+            <h2>Generation by facility</h2>
+          </div>
+          <div class="legend">
+            <span><i class="legend-current"></i>Output</span>
+            <span><i class="legend-target"></i>Capacity</span>
+          </div>
+        </header>
+        <div class="chart-wrap"><canvas id="generation-chart" aria-label="Facility generation chart"></canvas></div>
+      </article>
+
+      <article class="panel status-panel">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Fleet state</p>
+            <h2>Status summary</h2>
+          </div>
+        </header>
+        <div class="status-list">
+          <div class="status-row"><span><i class="status-dot operational"></i>Operational</span><strong id="operational-count">--</strong></div>
+          <div class="status-row"><span><i class="status-dot warning"></i>Warning</span><strong id="warning-count">--</strong></div>
+          <div class="status-row"><span><i class="status-dot offline"></i>Offline</span><strong id="offline-status-count">--</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel facilities-panel">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">Portfolio</p>
+          <h2>Solar facilities</h2>
+        </div>
+      </header>
+      <div id="facility-grid" class="facility-grid" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
