@@ -17,6 +17,9 @@ def create_app(config=None):
     register_blueprints(app)
     register_error_handlers(app)
 
+    from app.routes.metrics import setup_http_metrics
+
+    setup_http_metrics(app)
     app.logger.info("%s started", app.config["APP_NAME"])
     return app
 

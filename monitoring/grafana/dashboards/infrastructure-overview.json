@@ -1,0 +1,22 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {"type":"stat","title":"Prometheus GreenGrid Target","gridPos":{"h":6,"w":8,"x":0,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"up{job=\"greengrid_app\"}","refId":"A"}],"fieldConfig":{"defaults":{"min":0,"max":1,"thresholds":{"mode":"absolute","steps":[{"color":"red","value":null},{"color":"green","value":1}]}},"overrides":[]}},
+    {"type":"stat","title":"Container Metrics Target","gridPos":{"h":6,"w":8,"x":8,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"up{job=\"greengrid_container\"}","refId":"A"}],"fieldConfig":{"defaults":{"thresholds":{"mode":"absolute","steps":[{"color":"red","value":null},{"color":"green","value":1}]}},"overrides":[]}},
+    {"type":"timeseries","title":"Container CPU Usage","gridPos":{"h":8,"w":12,"x":0,"y":6},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"sum(rate(container_cpu_usage_seconds_total{name=\"greengrid-energy-app\"}[5m]))","legendFormat":"CPU cores","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]}},
+    {"type":"timeseries","title":"Container Memory Usage","gridPos":{"h":8,"w":12,"x":12,"y":6},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"container_memory_usage_bytes{name=\"greengrid-energy-app\"}","legendFormat":"Memory","refId":"A"}],"fieldConfig":{"defaults":{"unit":"bytes"},"overrides":[]}},
+    {"type":"stat","title":"Node Exporter Target","gridPos":{"h":6,"w":8,"x":16,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"up{job=\"node\"}","refId":"A"}],"fieldConfig":{"defaults":{"thresholds":{"mode":"absolute","steps":[{"color":"red","value":null},{"color":"green","value":1}]}},"overrides":[]}}
+  ],
+  "refresh":"10s",
+  "schemaVersion":39,
+  "tags":["greengrid","infrastructure"],
+  "templating":{"list":[]},
+  "title":"GreenGrid Infrastructure Overview",
+  "uid":"greengrid-infra-overview",
+  "version":1
+}
