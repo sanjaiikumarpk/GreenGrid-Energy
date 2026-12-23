@@ -1,0 +1,22 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {"type":"stat","title":"Total Generation","gridPos":{"h":6,"w":8,"x":0,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"greengrid_total_generation_kw","refId":"A"}],"fieldConfig":{"defaults":{"unit":"kwatt","thresholds":{"mode":"absolute","steps":[{"color":"orange","value":null},{"color":"green","value":690}]}},"overrides":[]}},
+    {"type":"stat","title":"Installed Capacity","gridPos":{"h":6,"w":8,"x":8,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"greengrid_installed_capacity_kw","refId":"A"}],"fieldConfig":{"defaults":{"unit":"kwatt"},"overrides":[]}},
+    {"type":"stat","title":"Facilities","gridPos":{"h":6,"w":8,"x":16,"y":0},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"greengrid_total_facilities","refId":"A"}],"fieldConfig":{"defaults":{},"overrides":[]}},
+    {"type":"timeseries","title":"Facility Generation","gridPos":{"h":9,"w":16,"x":0,"y":6},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"greengrid_facility_generation_kw","legendFormat":"{{facility_id}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"kwatt"},"overrides":[]}},
+    {"type":"table","title":"Facility Status","gridPos":{"h":9,"w":8,"x":16,"y":6},"datasource":{"type":"prometheus","uid":"greengrid-prometheus"},"targets":[{"expr":"greengrid_facility_status == 1","format":"table","instant":true,"refId":"A"}],"fieldConfig":{"defaults":{},"overrides":[]}}
+  ],
+  "refresh":"10s",
+  "schemaVersion":39,
+  "tags":["greengrid","solar"],
+  "templating":{"list":[]},
+  "title":"GreenGrid Solar Operations",
+  "uid":"greengrid-solar-operations",
+  "version":1
+}
