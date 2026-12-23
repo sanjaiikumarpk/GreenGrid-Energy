@@ -22,6 +22,9 @@ GreenGrid Energy is a solo-developer capstone project for monitoring a portfolio
 - [Phase 4 application](PHASE4_README.md)
 - [Phase 5 Docker and CI/CD](PHASE5_README.md)
 - [Phase 6 monitoring](docs/monitoring/README.md)
+- [Phase 7 security audit](docs/security/security-audit.md)
+- [Production readiness](docs/operations/production-readiness.md)
+- [Backup and recovery](docs/operations/backup-recovery.md)
 
 ## Repository Rules
 

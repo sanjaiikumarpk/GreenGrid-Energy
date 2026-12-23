@@ -10,3 +10,4 @@ class Config:
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
     ENABLE_FAILURE_SIMULATION = os.getenv("ENABLE_FAILURE_SIMULATION", "false").lower() == "true"
     FAILURE_MODE = os.getenv("FAILURE_MODE", "false").lower() == "true"
+    MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", "65536"))
