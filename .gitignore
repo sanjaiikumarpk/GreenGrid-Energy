@@ -40,3 +40,6 @@ htmlcov/
 # Application logs
 logs/*.log
 *.log
+
+# Docker local state
+.docker/

@@ -17,6 +17,8 @@ GreenGrid Energy is a solo-developer capstone project for monitoring a portfolio
 - [Security design](docs/security.md)
 - [Cost estimate](docs/cost-estimate.md)
 - [Ansible implementation](ansible/README.md)
+- [Phase 4 application](PHASE4_README.md)
+- [Phase 5 Docker and CI/CD](PHASE5_README.md)
 
 ## Repository Rules
 
