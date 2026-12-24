@@ -1,0 +1,13 @@
+aws_region              = "ap-south-1"
+aws_profile             = "terraform-lab"
+enable_ec2_iam_profile = false
+project                 = "GreenGrid-Energy"
+environment             = "dev"
+vpc_cidr                = "10.60.0.0/16"
+public_subnet_cidr      = "10.60.1.0/24"
+private_subnet_cidr     = "10.60.2.0/24"
+availability_zone       = "ap-south-1a"
+instance_type           = "t3.micro"
+ssh_allowed_cidr        = "203.0.113.10/32"
+app_allowed_cidr        = "203.0.113.10/32"
+ssh_public_key_path     = "~/.ssh/greengrid_aws.pub"

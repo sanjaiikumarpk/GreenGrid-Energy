@@ -6,6 +6,15 @@
 *.plan
 terraform.tfvars
 terraform/*.tfvars
+aws/terraform/.terraform/
+aws/terraform/*.tfstate
+aws/terraform/*.tfstate.*
+aws/terraform/*.tfplan
+aws/terraform/*.tfvars
+aws/terraform/bootstrap/.terraform/
+aws/terraform/bootstrap/*.tfstate
+aws/terraform/bootstrap/*.tfstate.*
+aws/terraform/bootstrap/*.tfplan
 crash.log
 crash.*.log
 override.tf
@@ -43,3 +52,7 @@ logs/*.log
 
 # Docker local state
 .docker/
+
+# Terraform generated plan files
+**/tfplan
+**/tfplan
