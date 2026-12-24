@@ -60,7 +60,7 @@ flowchart LR
 | Subnet | Hosts the VM and network interfaces | `10.40.1.0/24` |
 | Network Security Group | Filters inbound and outbound traffic | Allows SSH only from `ssh_allowed_cidr`; allows application HTTP only as needed |
 | Public IP | Enables initial portal access | Standard SKU static IP |
-| Linux VM | Runs Docker, application, Prometheus, and Grafana | Ubuntu LTS, `Standard_B2s` initially |
+| Linux VM | Runs Docker, application, Prometheus, and Grafana | Ubuntu LTS, `Standard_B1s` demo VM |
 | Managed Identity | Provides Azure resource authentication | System-assigned identity for future Azure integrations |
 | Azure Monitor | Collects VM and platform telemetry | Metrics and optional VM diagnostics |
 | Log Analytics | Central log search and retention | Add in a later cost-controlled phase if required |
@@ -101,4 +101,4 @@ The VM is intentionally treated as a small capstone deployment, not a production
 
 ## Sizing Assumption
 
-The `Standard_B2s` VM is the starting estimate for one portal, Prometheus, Grafana, Docker, and low synthetic traffic. It must be validated during Azure deployment and changed only after reviewing performance and cost.
+The `Standard_B1s` VM is selected for the demo environment. It must be validated for subscription eligibility and workload needs during deployment.
