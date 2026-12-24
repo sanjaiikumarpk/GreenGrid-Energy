@@ -1,0 +1,13 @@
+---
+- name: Configure the temporary GreenGrid EC2 host
+  hosts: aws_ec2
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../group_vars/all.yml
+  roles:
+    - common
+    - docker
+
+- name: Deploy and verify GreenGrid
+  ansible.builtin.import_playbook: deploy.yml

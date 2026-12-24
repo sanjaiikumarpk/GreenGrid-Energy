@@ -8,7 +8,7 @@ This estimate covers the proposed Phase 2 infrastructure and should be refreshed
 
 | Resource | Assumption | Estimated monthly cost | Cost control |
 |---|---|---:|---|
-| Linux VM `Standard_B2s` | One VM, expected active 24/7 | Azure region dependent | Stop or deallocate when not used |
+| Linux VM `Standard_B1s` | One demo VM, expected active 24/7 | Azure region dependent | Stop or deallocate when not used |
 | OS managed disk | Standard SSD, small size | Azure region dependent | Use the smallest practical disk; delete with VM |
 | Standard static public IP | One address | Azure region dependent | Remove public IP if VM access can use a private path |
 | Virtual network and subnet | Single VNet | Usually no base charge | Avoid peering and traffic egress |
@@ -40,7 +40,7 @@ No exact currency amount is claimed because actual Azure subscription pricing an
 
 ## Phase 2 Controls
 
-- Use `Standard_B2s` unless workload testing proves a need for more capacity.
+- Use `Standard_B1s` as the selected demo VM size unless subscription or workload testing requires a change.
 - Add required project tags to every billable resource.
 - Review `terraform plan` for unexpected public IP, disk or service additions.
 - Run Azure Cost Analysis after deployment.

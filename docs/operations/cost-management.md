@@ -7,7 +7,7 @@ This document describes cost categories. It does not provide current Azure price
 ## Azure VM
 
 - Compute cost depends on VM size, region and uptime.
-- `Standard_B2s` should be deallocated when not needed.
+- `Standard_B1s` is the selected demo VM size and should be deallocated when not needed.
 - Disk, public IP and data transfer may continue to cost while compute is stopped.
 
 ## Storage
